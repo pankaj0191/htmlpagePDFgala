@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon City Builder - Energy-Themed Sudoku</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Screen 1: Welcome / Intro Screen -->
+    <div id="welcome-screen" class="screen active">
+        <div class="welcome-container">
+            <div class="welcome-visual">
+                <div class="city-grid-visual">
+                    <div class="grid-cell solar"></div>
+                    <div class="grid-cell wind"></div>
+                    <div class="grid-cell home"></div>
+                    <div class="grid-cell battery"></div>
+                    <div class="grid-cell factory"></div>
+                    <div class="grid-cell hydro"></div>
+                    <div class="grid-cell office"></div>
+                    <div class="grid-cell research"></div>
+                    <div class="grid-cell recycle"></div>
+                </div>
+            </div>
+            <h1 class="game-title">Carbon City Builder</h1>
+            <p class="game-subtitle">GridPower Edition</p>
+            <p class="game-description">
+                Build a sustainable city grid while learning about the<br>
+                <strong>Circular Carbon Economy</strong>
+            </p>
+            <button class="btn btn-primary btn-large" onclick="showScreen('learning-screen')">
+                Start Game
+            </button>
+            <button class="btn btn-secondary" onclick="showScreen('game-setup-screen')">
+                Skip Tutorial
+            </button>
+        </div>
+    </div>
+
+    <!-- Screen 2: Learning Objective Screen -->
+    <div id="learning-screen" class="screen">
+        <div class="learning-container">
+            <h2>Understanding the Circular Carbon Economy</h2>
+            <p class="learning-intro">Master these four principles to build a sustainable city</p>
+
+            <div class="cce-principles">
+                <div class="principle-card reduce">
+                    <div class="principle-icon">
+                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+                            <circle cx="32" cy="32" r="24"/>
+                            <path d="M20 32h24M32 20v24"/>
+                            <line x1="20" y1="32" x2="44" y2="32" stroke-width="4"/>
+                        </svg>
+                    </div>
+                    <h3>Reduce</h3>
+                    <p>Minimize energy consumption and carbon emissions from the start</p>
+                </div>
+
+                <div class="principle-card reuse">
+                    <div class="principle-icon">
+                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+                            <path d="M32 12 L48 28 L32 28 L32 12"/>
+                            <path d="M52 32 L52 48 L36 32 L52 32"/>
+                            <path d="M32 52 L16 36 L32 36 L32 52"/>
+                            <path d="M12 32 L12 16 L28 32 L12 32"/>
+                        </svg>
+                    </div>
+                    <h3>Reuse</h3>
+                    <p>Repurpose existing energy and resources efficiently</p>
+                </div>
+
+                <div class="principle-card recycle">
+                    <div class="principle-icon">
+                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+                            <path d="M32 8 L40 20 L24 20 Z"/>
+                            <path d="M50 44 L42 56 L42 40 Z"/>
+                            <path d="M14 44 L22 56 L22 40 Z"/>
+                            <path d="M32 20 Q48 32 42 48"/>
+                            <path d="M42 48 Q32 56 22 48"/>
+                            <path d="M22 48 Q16 32 32 20"/>
+                        </svg>
+                    </div>
+                    <h3>Recycle</h3>
+                    <p>Transform waste into valuable energy resources</p>
+                </div>
+
+                <div class="principle-card remove">
+                    <div class="principle-icon">
+                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+                            <ellipse cx="32" cy="48" rx="20" ry="8"/>
+                            <path d="M12 48 L12 24 Q32 8 52 24 L52 48"/>
+                            <path d="M24 36 L32 28 L40 36"/>
+                            <line x1="32" y1="28" x2="32" y2="44"/>
+                        </svg>
+                    </div>
+                    <h3>Remove</h3>
+                    <p>Capture and store carbon emissions from the atmosphere</p>
+                </div>
+            </div>
+
+            <div class="learning-actions">
+                <button class="btn btn-secondary" onclick="showScreen('welcome-screen')">Back</button>
+                <button class="btn btn-primary btn-large" onclick="showScreen('game-setup-screen')">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 3: Game Setup Screen -->
+    <div id="game-setup-screen" class="screen">
+        <div class="setup-container">
+            <h2>Game Setup</h2>
+            <p class="setup-intro">Choose your challenge level and learn the basics</p>
+
+            <div class="setup-section">
+                <h3>Select Grid Size</h3>
+                <div class="grid-options">
+                    <button class="grid-option active" data-size="6" onclick="selectGridSize(this, 6)">
+                        <div class="grid-preview grid-6x6">
+                            <div></div><div></div><div></div><div></div><div></div><div></div>
+                            <div></div><div></div><div></div><div></div><div></div><div></div>
+                            <div></div><div></div><div></div><div></div><div></div><div></div>
+                            <div></div><div></div><div></div><div></div><div></div><div></div>
+                            <div></div><div></div><div></div><div></div><div></div><div></div>
+                            <div></div><div></div><div></div><div></div><div></div><div></div>
+                        </div>
+                        <span>6 × 6</span>
+                        <span class="difficulty">Beginner</span>
+                    </button>
+                    <button class="grid-option" data-size="9" onclick="selectGridSize(this, 9)">
+                        <div class="grid-preview grid-9x9">
+                            <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+                            <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+                            <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+                            <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+                            <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+                            <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+                            <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+                            <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+                            <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+                        </div>
+                        <span>9 × 9</span>
+                        <span class="difficulty">Advanced</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="setup-section">
+                <h3>Tile Categories</h3>
+                <div class="tile-categories">
+                    <div class="tile-category">
+                        <div class="category-icon generators"></div>
+                        <div class="category-info">
+                            <strong>Energy Generators</strong>
+                            <span>Solar, Wind, Hydro, Oil</span>
+                        </div>
+                    </div>
+                    <div class="tile-category">
+                        <div class="category-icon consumers"></div>
+                        <div class="category-info">
+                            <strong>Consumers</strong>
+                            <span>Homes, Factories, Offices</span>
+                        </div>
+                    </div>
+                    <div class="tile-category">
+                        <div class="category-icon infrastructure"></div>
+                        <div class="category-info">
+                            <strong>Infrastructure</strong>
+                            <span>Power Lines, Roads</span>
+                        </div>
+                    </div>
+                    <div class="tile-category">
+                        <div class="category-icon support"></div>
+                        <div class="category-info">
+                            <strong>Support</strong>
+                            <span>Battery, Grid Hub</span>
+                        </div>
+                    </div>
+                    <div class="tile-category">
+                        <div class="category-icon innovation"></div>
+                        <div class="category-info">
+                            <strong>Innovation</strong>
+                            <span>Research Lab, Recycling Center</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="setup-section win-condition">
+                <h3>Win Condition</h3>
+                <div class="win-items">
+                    <div class="win-item">
+                        <span class="win-check">✓</span>
+                        <span>Achieve zero or negative carbon emissions</span>
+                    </div>
+                    <div class="win-item">
+                        <span class="win-check">✓</span>
+                        <span>Maintain balanced energy grid</span>
+                    </div>
+                    <div class="win-item">
+                        <span class="win-check">✓</span>
+                        <span>No system collapse for one full round</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="setup-actions">
+                <button class="btn btn-secondary" onclick="showScreen('learning-screen')">Back</button>
+                <button class="btn btn-primary btn-large" onclick="startGame()">Start Building</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 4: Main Game Board -->
+    <div id="game-board-screen" class="screen">
+        <!-- Top Bar: Scores & Emissions -->
+        <div class="game-top-bar">
+            <div class="game-logo">
+                <span class="logo-icon">⚡</span>
+                <span>Carbon City Builder</span>
+            </div>
+            <div class="top-indicators">
+                <div class="indicator energy-indicator">
+                    <span class="indicator-label">Energy Balance</span>
+                    <div class="indicator-bar">
+                        <div class="indicator-fill balanced" style="width: 75%"></div>
+                    </div>
+                    <span class="indicator-value">+15 MW</span>
+                </div>
+                <div class="indicator emissions-indicator">
+                    <span class="indicator-label">Carbon Emissions</span>
+                    <div class="indicator-bar">
+                        <div class="indicator-fill warning" style="width: 45%"></div>
+                    </div>
+                    <span class="indicator-value">-23 tons</span>
+                </div>
+                <div class="indicator sustainability-indicator">
+                    <span class="indicator-label">Sustainability</span>
+                    <div class="indicator-bar">
+                        <div class="indicator-fill good" style="width: 68%"></div>
+                    </div>
+                    <span class="indicator-value">68%</span>
+                </div>
+            </div>
+            <div class="game-round">
+                <span>Round</span>
+                <span class="round-number">3</span>
+                <span>of 10</span>
+            </div>
+        </div>
+
+        <div class="game-main-area">
+            <!-- Side Panel: Tile Deck -->
+            <div class="tile-deck-panel">
+                <h3>Available Tiles</h3>
+
+                <div class="tile-section">
+                    <h4>Generators</h4>
+                    <div class="tile-options">
+                        <div class="tile-option" draggable="true" data-tile="solar" onclick="selectTile(this)">
+                            <div class="tile-icon solar-icon">☀️</div>
+                            <span>Solar</span>
+                            <span class="tile-stats">+20 MW</span>
+                        </div>
+                        <div class="tile-option" draggable="true" data-tile="wind" onclick="selectTile(this)">
+                            <div class="tile-icon wind-icon">💨</div>
+                            <span>Wind</span>
+                            <span class="tile-stats">+15 MW</span>
+                        </div>
+                        <div class="tile-option" draggable="true" data-tile="hydro" onclick="selectTile(this)">
+                            <div class="tile-icon hydro-icon">💧</div>
+                            <span>Hydro</span>
+                            <span class="tile-stats">+25 MW</span>
+                        </div>
+                        <div class="tile-option" draggable="true" data-tile="oil" onclick="selectTile(this)">
+                            <div class="tile-icon oil-icon">🛢️</div>
+                            <span>Oil</span>
+                            <span class="tile-stats">+30 MW</span>
+                            <span class="tile-warning">⚠️ +CO2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tile-section">
+                    <h4>Consumers</h4>
+                    <div class="tile-options">
+                        <div class="tile-option" draggable="true" data-tile="home" onclick="selectTile(this)">
+                            <div class="tile-icon home-icon">🏠</div>
+                            <span>Home</span>
+                            <span class="tile-stats">-5 MW</span>
+                        </div>
+                        <div class="tile-option" draggable="true" data-tile="factory" onclick="selectTile(this)">
+                            <div class="tile-icon factory-icon">🏭</div>
+                            <span>Factory</span>
+                            <span class="tile-stats">-20 MW</span>
+                        </div>
+                        <div class="tile-option" draggable="true" data-tile="office" onclick="selectTile(this)">
+                            <div class="tile-icon office-icon">🏢</div>
+                            <span>Office</span>
+                            <span class="tile-stats">-10 MW</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tile-section">
+                    <h4>Infrastructure</h4>
+                    <div class="tile-options">
+                        <div class="tile-option" draggable="true" data-tile="powerline" onclick="selectTile(this)">
+                            <div class="tile-icon powerline-icon">⚡</div>
+                            <span>Power Line</span>
+                            <span class="tile-stats">Connect</span>
+                        </div>
+                        <div class="tile-option" draggable="true" data-tile="road" onclick="selectTile(this)">
+                            <div class="tile-icon road-icon">🛤️</div>
+                            <span>Road</span>
+                            <span class="tile-stats">Access</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tile-section">
+                    <h4>Support & Innovation</h4>
+                    <div class="tile-options">
+                        <div class="tile-option" draggable="true" data-tile="battery" onclick="selectTile(this)">
+                            <div class="tile-icon battery-icon">🔋</div>
+                            <span>Battery</span>
+                            <span class="tile-stats">Store</span>
+                        </div>
+                        <div class="tile-option" draggable="true" data-tile="research" onclick="selectTile(this)">
+                            <div class="tile-icon research-icon">🔬</div>
+                            <span>Research</span>
+                            <span class="tile-stats">+Bonus</span>
+                        </div>
+                        <div class="tile-option" draggable="true" data-tile="recycle" onclick="selectTile(this)">
+                            <div class="tile-icon recycle-icon">♻️</div>
+                            <span>Recycle</span>
+                            <span class="tile-stats">-CO2</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center: Main Grid -->
+            <div class="game-grid-container">
+                <div class="grid-wrapper">
+                    <!-- Column Balance Indicators -->
+                    <div class="column-indicators">
+                        <div class="col-indicator balanced">✓</div>
+                        <div class="col-indicator warning">!</div>
+                        <div class="col-indicator balanced">✓</div>
+                        <div class="col-indicator balanced">✓</div>
+                        <div class="col-indicator danger">✗</div>
+                        <div class="col-indicator balanced">✓</div>
+                    </div>
+
+                    <div class="grid-with-rows">
+                        <!-- Row Balance Indicators -->
+                        <div class="row-indicators">
+                            <div class="row-indicator balanced">✓</div>
+                            <div class="row-indicator balanced">✓</div>
+                            <div class="row-indicator warning">!</div>
+                            <div class="row-indicator balanced">✓</div>
+                            <div class="row-indicator danger">✗</div>
+                            <div class="row-indicator balanced">✓</div>
+                        </div>
+
+                        <!-- The Grid -->
+                        <div class="game-grid" id="game-grid">
+                            <!-- Row 1 -->
+                            <div class="grid-cell filled solar" data-row="0" data-col="0">
+                                <span class="cell-icon">☀️</span>
+                                <span class="cell-bonus">↑</span>
+                            </div>
+                            <div class="grid-cell filled powerline" data-row="0" data-col="1">
+                                <span class="cell-icon">⚡</span>
+                            </div>
+                            <div class="grid-cell filled home" data-row="0" data-col="2">
+                                <span class="cell-icon">🏠</span>
+                            </div>
+                            <div class="grid-cell empty" data-row="0" data-col="3" onclick="placeSelectedTile(this)"></div>
+                            <div class="grid-cell filled wind" data-row="0" data-col="4">
+                                <span class="cell-icon">💨</span>
+                            </div>
+                            <div class="grid-cell filled battery" data-row="0" data-col="5">
+                                <span class="cell-icon">🔋</span>
+                            </div>
+
+                            <!-- Row 2 -->
+                            <div class="grid-cell filled powerline" data-row="1" data-col="0">
+                                <span class="cell-icon">⚡</span>
+                            </div>
+                            <div class="grid-cell empty" data-row="1" data-col="1" onclick="placeSelectedTile(this)"></div>
+                            <div class="grid-cell filled factory" data-row="1" data-col="2">
+                                <span class="cell-icon">🏭</span>
+                            </div>
+                            <div class="grid-cell filled hydro" data-row="1" data-col="3">
+                                <span class="cell-icon">💧</span>
+                            </div>
+                            <div class="grid-cell filled powerline" data-row="1" data-col="4">
+                                <span class="cell-icon">⚡</span>
+                            </div>
+                            <div class="grid-cell filled home" data-row="1" data-col="5">
+                                <span class="cell-icon">🏠</span>
+                            </div>
+
+                            <!-- Row 3 -->
+                            <div class="grid-cell filled home" data-row="2" data-col="0">
+                                <span class="cell-icon">🏠</span>
+                            </div>
+                            <div class="grid-cell filled research" data-row="2" data-col="1">
+                                <span class="cell-icon">🔬</span>
+                                <span class="cell-bonus">↑</span>
+                            </div>
+                            <div class="grid-cell empty" data-row="2" data-col="2" onclick="placeSelectedTile(this)"></div>
+                            <div class="grid-cell filled powerline" data-row="2" data-col="3">
+                                <span class="cell-icon">⚡</span>
+                            </div>
+                            <div class="grid-cell filled office" data-row="2" data-col="4">
+                                <span class="cell-icon">🏢</span>
+                            </div>
+                            <div class="grid-cell filled wind" data-row="2" data-col="5">
+                                <span class="cell-icon">💨</span>
+                            </div>
+
+                            <!-- Row 4 -->
+                            <div class="grid-cell empty" data-row="3" data-col="0" onclick="placeSelectedTile(this)"></div>
+                            <div class="grid-cell filled hydro" data-row="3" data-col="1">
+                                <span class="cell-icon">💧</span>
+                            </div>
+                            <div class="grid-cell filled powerline" data-row="3" data-col="2">
+                                <span class="cell-icon">⚡</span>
+                            </div>
+                            <div class="grid-cell filled recycle" data-row="3" data-col="3">
+                                <span class="cell-icon">♻️</span>
+                                <span class="cell-bonus">↑</span>
+                            </div>
+                            <div class="grid-cell filled home" data-row="3" data-col="4">
+                                <span class="cell-icon">🏠</span>
+                            </div>
+                            <div class="grid-cell filled powerline" data-row="3" data-col="5">
+                                <span class="cell-icon">⚡</span>
+                            </div>
+
+                            <!-- Row 5 -->
+                            <div class="grid-cell filled wind" data-row="4" data-col="0">
+                                <span class="cell-icon">💨</span>
+                            </div>
+                            <div class="grid-cell filled powerline" data-row="4" data-col="1">
+                                <span class="cell-icon">⚡</span>
+                            </div>
+                            <div class="grid-cell filled office" data-row="4" data-col="2">
+                                <span class="cell-icon">🏢</span>
+                            </div>
+                            <div class="grid-cell conflict" data-row="4" data-col="3">
+                                <span class="cell-icon">🛢️</span>
+                                <span class="cell-penalty">↓</span>
+                            </div>
+                            <div class="grid-cell empty" data-row="4" data-col="4" onclick="placeSelectedTile(this)"></div>
+                            <div class="grid-cell filled factory" data-row="4" data-col="5">
+                                <span class="cell-icon">🏭</span>
+                            </div>
+
+                            <!-- Row 6 -->
+                            <div class="grid-cell filled battery" data-row="5" data-col="0">
+                                <span class="cell-icon">🔋</span>
+                            </div>
+                            <div class="grid-cell filled home" data-row="5" data-col="1">
+                                <span class="cell-icon">🏠</span>
+                            </div>
+                            <div class="grid-cell filled solar" data-row="5" data-col="2">
+                                <span class="cell-icon">☀️</span>
+                            </div>
+                            <div class="grid-cell filled powerline" data-row="5" data-col="3">
+                                <span class="cell-icon">⚡</span>
+                            </div>
+                            <div class="grid-cell filled research" data-row="5" data-col="4">
+                                <span class="cell-icon">🔬</span>
+                            </div>
+                            <div class="grid-cell empty" data-row="5" data-col="5" onclick="placeSelectedTile(this)"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback Toast -->
+                <div class="feedback-toast" id="feedback-toast">
+                    <span class="feedback-icon"></span>
+                    <span class="feedback-message"></span>
+                </div>
+            </div>
+
+            <!-- Right Panel: Score & Rules -->
+            <div class="info-panel">
+                <div class="score-panel">
+                    <h3>CCE Score</h3>
+                    <div class="cce-score">
+                        <span class="score-value">2,450</span>
+                        <span class="score-label">points</span>
+                    </div>
+
+                    <div class="score-breakdown">
+                        <div class="score-item">
+                            <span class="score-category">Reduce</span>
+                            <div class="score-bar"><div class="score-fill" style="width: 70%"></div></div>
+                            <span class="score-points">+420</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-category">Reuse</span>
+                            <div class="score-bar"><div class="score-fill" style="width: 55%"></div></div>
+                            <span class="score-points">+330</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-category">Recycle</span>
+                            <div class="score-bar"><div class="score-fill" style="width: 80%"></div></div>
+                            <span class="score-points">+480</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-category">Remove</span>
+                            <div class="score-bar"><div class="score-fill" style="width: 40%"></div></div>
+                            <span class="score-points">+240</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rules-panel">
+                    <h3>Active Rules</h3>
+                    <div class="rule-item">
+                        <span class="rule-icon">🚫</span>
+                        <span>No duplicate generators in row/column</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon">⚖️</span>
+                        <span>Balance energy within ±10%</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon">✨</span>
+                        <span>Adjacent clean tiles = bonus</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon">🔗</span>
+                        <span>Connect generators to consumers</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom: Turn Actions -->
+        <div class="game-bottom-bar">
+            <button class="btn btn-secondary" onclick="undoMove()">
+                <span>↩️</span> Undo
+            </button>
+            <button class="btn btn-secondary" onclick="showHint()">
+                <span>💡</span> Hint
+            </button>
+            <button class="btn btn-secondary" onclick="showScreen('rules-overlay')">
+                <span>📖</span> Rules
+            </button>
+            <div class="turn-info">
+                <span>Tiles Remaining: <strong>6</strong></span>
+            </div>
+            <button class="btn btn-primary btn-large" onclick="endTurn()">
+                End Turn <span>→</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Screen 5: Tile Placement Feedback (Overlay Examples) -->
+    <div id="feedback-examples-screen" class="screen">
+        <div class="feedback-examples-container">
+            <h2>Tile Placement Feedback</h2>
+            <p>The game provides immediate visual feedback for every placement</p>
+
+            <div class="feedback-states">
+                <div class="feedback-state valid">
+                    <div class="state-demo">
+                        <div class="demo-cell valid-demo">
+                            <span>☀️</span>
+                        </div>
+                    </div>
+                    <div class="state-info">
+                        <h4>Valid Placement</h4>
+                        <p>Green glow indicates the tile follows all rules</p>
+                    </div>
+                </div>
+
+                <div class="feedback-state invalid">
+                    <div class="state-demo">
+                        <div class="demo-cell invalid-demo">
+                            <span>💨</span>
+                        </div>
+                    </div>
+                    <div class="state-info">
+                        <h4>Invalid Placement</h4>
+                        <p>Red outline shows rule violation</p>
+                        <span class="error-reason">Duplicate wind generator in row</span>
+                    </div>
+                </div>
+
+                <div class="feedback-state bonus">
+                    <div class="state-demo">
+                        <div class="demo-cell bonus-demo">
+                            <span>🔬</span>
+                            <span class="bonus-indicator">+50</span>
+                        </div>
+                    </div>
+                    <div class="state-info">
+                        <h4>Bonus Triggered</h4>
+                        <p>Animation shows extra points earned</p>
+                    </div>
+                </div>
+
+                <div class="feedback-state penalty">
+                    <div class="state-demo">
+                        <div class="demo-cell penalty-demo">
+                            <span>🛢️</span>
+                            <span class="penalty-indicator">⚠️</span>
+                        </div>
+                    </div>
+                    <div class="state-info">
+                        <h4>Penalty Warning</h4>
+                        <p>Warning icon for carbon-producing tiles near population</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="showScreen('game-board-screen')">Back to Game</button>
+        </div>
+    </div>
+
+    <!-- Screen 6: End of Round Summary -->
+    <div id="round-summary-screen" class="screen">
+        <div class="summary-container">
+            <div class="summary-header">
+                <h2>Round 3 Complete</h2>
+                <div class="round-score">+580 points</div>
+            </div>
+
+            <div class="summary-sections">
+                <div class="summary-section positive">
+                    <h3>What Went Well</h3>
+                    <div class="summary-items">
+                        <div class="summary-item">
+                            <span class="item-icon">✓</span>
+                            <div class="item-content">
+                                <strong>Solar + Wind Synergy</strong>
+                                <p>Clean energy sources adjacent to each other provided +120 bonus points</p>
+                            </div>
+                        </div>
+                        <div class="summary-item">
+                            <span class="item-icon">✓</span>
+                            <div class="item-content">
+                                <strong>Research Lab Effect</strong>
+                                <p>Innovation tile boosted efficiency by 15% across the grid</p>
+                            </div>
+                        </div>
+                        <div class="summary-item">
+                            <span class="item-icon">✓</span>
+                            <div class="item-content">
+                                <strong>Perfect Energy Balance</strong>
+                                <p>Row 2 and Row 4 achieved optimal generation-consumption ratio</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-section negative">
+                    <h3>What Caused Emissions</h3>
+                    <div class="summary-items">
+                        <div class="summary-item">
+                            <span class="item-icon warning">!</span>
+                            <div class="item-content">
+                                <strong>Oil Plant Near Homes</strong>
+                                <p>Fossil fuel generator adjacent to residential area caused +45 CO2 emissions</p>
+                            </div>
+                        </div>
+                        <div class="summary-item">
+                            <span class="item-icon warning">!</span>
+                            <div class="item-content">
+                                <strong>Unconnected Factory</strong>
+                                <p>Factory in column 5 running on backup power increased carbon footprint</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-section improvement">
+                    <h3>CCE Impact</h3>
+                    <div class="cce-impact-grid">
+                        <div class="impact-item">
+                            <span class="impact-label">Reduce</span>
+                            <div class="impact-change positive">+12%</div>
+                        </div>
+                        <div class="impact-item">
+                            <span class="impact-label">Reuse</span>
+                            <div class="impact-change positive">+8%</div>
+                        </div>
+                        <div class="impact-item">
+                            <span class="impact-label">Recycle</span>
+                            <div class="impact-change positive">+15%</div>
+                        </div>
+                        <div class="impact-item">
+                            <span class="impact-label">Remove</span>
+                            <div class="impact-change negative">-5%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-actions">
+                <button class="btn btn-secondary" onclick="showScreen('game-board-screen')">Review Grid</button>
+                <button class="btn btn-primary btn-large" onclick="nextRound()">Next Round →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 7: Game End / Results Screen - SUCCESS -->
+    <div id="game-end-success-screen" class="screen">
+        <div class="results-container success">
+            <div class="results-celebration">
+                <div class="celebration-icon">🌍</div>
+                <h1>Sustainable City Achieved!</h1>
+                <p class="results-tagline">You've built a carbon-neutral energy grid</p>
+            </div>
+
+            <div class="final-stats">
+                <div class="stat-card primary">
+                    <span class="stat-value">4,280</span>
+                    <span class="stat-label">Final CCE Score</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">-12</span>
+                    <span class="stat-label">Net Carbon (tons)</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">94%</span>
+                    <span class="stat-label">Sustainability</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">8</span>
+                    <span class="stat-label">Rounds Played</span>
+                </div>
+            </div>
+
+            <div class="learning-takeaway">
+                <h3>Key Takeaway</h3>
+                <p>By balancing renewable energy sources with efficient consumption and strategic use of recycling centers, you demonstrated how the <strong>Circular Carbon Economy</strong> principles work together to create sustainable systems.</p>
+            </div>
+
+            <div class="cce-final-breakdown">
+                <div class="cce-final-item">
+                    <div class="cce-icon reduce"></div>
+                    <span>Reduce: 85%</span>
+                </div>
+                <div class="cce-final-item">
+                    <div class="cce-icon reuse"></div>
+                    <span>Reuse: 72%</span>
+                </div>
+                <div class="cce-final-item">
+                    <div class="cce-icon recycle"></div>
+                    <span>Recycle: 90%</span>
+                </div>
+                <div class="cce-final-item">
+                    <div class="cce-icon remove"></div>
+                    <span>Remove: 68%</span>
+                </div>
+            </div>
+
+            <div class="results-actions">
+                <button class="btn btn-secondary" onclick="showScreen('welcome-screen')">Main Menu</button>
+                <button class="btn btn-primary btn-large" onclick="startGame()">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 8: Game End / Results Screen - NEEDS IMPROVEMENT -->
+    <div id="game-end-improve-screen" class="screen">
+        <div class="results-container improve">
+            <div class="results-header">
+                <div class="result-icon">🔧</div>
+                <h1>City Needs Improvement</h1>
+                <p class="results-tagline">Your grid didn't achieve carbon neutrality, but you learned valuable lessons</p>
+            </div>
+
+            <div class="final-stats">
+                <div class="stat-card">
+                    <span class="stat-value">1,840</span>
+                    <span class="stat-label">Final CCE Score</span>
+                </div>
+                <div class="stat-card warning">
+                    <span class="stat-value">+67</span>
+                    <span class="stat-label">Net Carbon (tons)</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">52%</span>
+                    <span class="stat-label">Sustainability</span>
+                </div>
+            </div>
+
+            <div class="improvement-suggestions">
+                <h3>What Could Be Improved</h3>
+                <div class="suggestion-list">
+                    <div class="suggestion-item">
+                        <span class="suggestion-icon">💡</span>
+                        <div class="suggestion-content">
+                            <strong>Replace Fossil Fuels</strong>
+                            <p>Try using more solar and wind generators instead of oil plants</p>
+                        </div>
+                    </div>
+                    <div class="suggestion-item">
+                        <span class="suggestion-icon">💡</span>
+                        <div class="suggestion-content">
+                            <strong>Add More Recycling Centers</strong>
+                            <p>Recycling centers help offset emissions from factories</p>
+                        </div>
+                    </div>
+                    <div class="suggestion-item">
+                        <span class="suggestion-icon">💡</span>
+                        <div class="suggestion-content">
+                            <strong>Improve Connectivity</strong>
+                            <p>Ensure all consumers are connected to clean energy sources</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-actions">
+                <button class="btn btn-secondary" onclick="showScreen('welcome-screen')">Main Menu</button>
+                <button class="btn btn-primary btn-large" onclick="startGame()">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
